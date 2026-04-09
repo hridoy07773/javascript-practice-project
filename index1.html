@@ -1,0 +1,44 @@
+<html>
+    <head>
+        
+           
+        <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+        <script>
+            async function sum(){
+                let a =Number ( document.getElementById("input1").value)
+                let b = Number(document.getElementById("input2").value)
+                const response = await axios.post("http://localhost:3001/sum",{
+                    a:a,
+                    b:b
+                })
+
+                
+                document.getElementById("result").innerHTML= response.data.ans
+            }
+
+            async function intu() {
+                const a =Number ( document.getElementById("input1").value)
+                const b = Number (document.getElementById("input2").value)
+                const response = await axios.post("http://localhost:3001/mul",{
+                    a:a,
+                    b:b
+                })
+                document.getElementById("result").innerHTML=response.data.ans
+            }
+        </script>
+
+    </head>
+<body>
+    <input id="input1" type="number"/>
+    <input id="input2" type="number"/>
+    <button id="sum1" onclick="sum()">sum</button>
+    <button id="intu1" onclick="intu()">intu</button>
+
+     <div id="result"></div>
+    
+ 
+</body>
+  
+
+</html>
